@@ -77,11 +77,13 @@ final class Posts
         string $text,
         string $category = 'General',
         ?DateTimeInterface $scheduledDate = null,
+        array $mediaUrls = []
     ): Post {
         $body = array_filter([
             'text'           => $text,
             'category'       => $category,
             'scheduled_date' => $scheduledDate?->format(DATE_ATOM),
+            'media_urls'     => $mediaUrls ?: null,
         ]);
 
         $data = $this->http->post('/posts', $body);
