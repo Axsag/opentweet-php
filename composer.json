@@ -1,0 +1,48 @@
+{
+    "name": "axsag/opentweet",
+    "description": "PHP 8+ SDK for the OpenTweet API — schedule, publish and analyse X/Twitter posts.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["opentweet", "twitter", "x", "sdk", "api", "scheduling"],
+    "homepage": "https://github.com/Axsag/opentweet-php",
+    "require": {
+        "php": "^8.1",
+        "ext-json": "*",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1|^2.0"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.0",
+        "pestphp/pest": "^2.0",
+        "phpstan/phpstan": "^1.10",
+        "squizlabs/php_codesniffer": "^3.7"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "A popular PSR-18 HTTP client (^7.0)",
+        "symfony/http-client": "Alternative PSR-18 HTTP client"
+    },
+    "autoload": {
+        "psr-4": {
+            "OpenTweet\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OpenTweet\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse src --level=8",
+        "cs": "phpcs --standard=PSR12 src"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
